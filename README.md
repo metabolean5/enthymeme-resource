@@ -211,35 +211,6 @@ back into the tool. This is the schema of the per-annotator files from which
 `enthymemes.csv` was merged: the dataset's `ann{i}_p1`, `ann{i}_scheme`,
 `ann{i}_difficulty` and so on are these columns, one block per annotation.
 
-## Auto-completed slots
-
-569 slot cells in `ann1`–`ann3` were auto-completed after annotation, for cases where an
-annotator gave a label and an implicit component but did not fill in the full
-premise/conclusion breakdown. `ann{i}_autofilled` lists which slots were completed for
-that row, e.g. `p2;conclusion`. `data/autofilled_review.txt` shows all 569 with the
-tweet and the annotator's own implicit text alongside.
-
-What the completion did and did not touch:
-
-- It only ever filled **empty explicit slots**. No annotator text was altered or moved.
-- It never touched the implicit component: **none** of the 569 cells contain
-  `(implicit)`. Every implicit reconstruction in this dataset is annotator-written.
-- It never touched labels, schemes, difficulty ratings or `majority_label`.
-- The text was taken from the tweet: the median completed cell draws **100%** of its
-  content words from the tweet, 83% draw at least 80%, and 29% are verbatim substrings.
-  The remainder are light normalisations — turning a rhetorical question into a
-  declarative, resolving a pronoun, dropping an attribution.
-
-To work with annotator-written slots only, blank the flagged cells:
-
-```python
-import pandas as pd
-df = pd.read_csv("data/enthymemes.csv")
-for i in (1, 2, 3):
-    flags = df[f"ann{i}_autofilled"].fillna("")
-    for slot in ("p1", "p2", "p3", "conclusion"):
-        df.loc[flags.str.contains(slot, regex=False), f"ann{i}_{slot}"] = pd.NA
-```
 
 ## Annotation guidelines
 
