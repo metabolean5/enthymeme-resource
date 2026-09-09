@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this resource, please cite the paper below."
+title: "A Resource for Enthymeme Detection in Controversial Political Discourse"
+abstract: >-
+  1,482 tweets on immigration and COVID-19 annotated for enthymemes - arguments
+  that leave a premise or the conclusion unstated. Each tweet carries five
+  independent annotations, kept separate so that annotator disagreement remains
+  available as signal. Released with the annotation guidelines.
+authors:
+  - family-names: Pastor
+    given-names: Martial
+    affiliation: "Centre for Language Studies, Radboud University Nijmegen"
+    orcid: "https://orcid.org/0009-0004-8128-5497"
+  - family-names: Oostdijk
+    given-names: Nelleke
+    affiliation: "Centre for Language Studies, Radboud University Nijmegen"
+    orcid: "https://orcid.org/0000-0002-4858-7547"
+license: CC-BY-4.0
+keywords:
+  - enthymeme detection
+  - implicit argumentation
+  - argument mining
+  - political discourse
+  - label variation
+preferred-citation:
+  type: article
+  title: "A Resource for Enthymeme Detection in Controversial Political Discourse"
+  authors:
+    - family-names: Pastor
+      given-names: Martial
+    - family-names: Oostdijk
+      given-names: Nelleke
+  year: 2026
+  journal: "arXiv preprint arXiv:2606.12186"
+  doi: "10.48550/arXiv.2606.12186"
+  url: "https://arxiv.org/abs/2606.12186"

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tweet Annotation Tool</title>
+    <style>
+        * { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+        
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; background: #f4f6f8; color: #333; }
+        body.dark-mode { background: #1a1a1a; color: #e0e0e0; }
+        
+        .container { max-width: 1300px; margin: 0 auto; display: flex; gap: 20px; }
+        
+        .dark-mode-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        .dark-mode-toggle { background: #333; color: white; }
+        .dark-mode .dark-mode-toggle { background: #ffc107; color: #1a1a1a; }
+        .dark-mode-toggle:hover { opacity: 0.9; }
+        
+        .sidebar { width: 320px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-height: 85vh; overflow-y: auto; }
+        .dark-mode .sidebar { background: #2d2d2d; border: 1px solid #444; }
+        
+        .sidebar h2 { margin: 0 0 15px; color: #2c3e50; font-size: 18px; }
+        .dark-mode .sidebar h2 { color: #e0e0e0; }
+        
+        .annotation-item { padding: 12px; margin-bottom: 8px; border: 1px solid #eee; border-radius: 6px; cursor: pointer; transition: all 0.2s; background: #fafafa; }
+        .dark-mode .annotation-item { background: #3d3d3d; border-color: #555; }
+        
+        .annotation-item:hover { background: #e8f4fc; border-color: #3498db; }
+        .dark-mode .annotation-item:hover { background: #4a4a4a; }
+        
+        .annotation-item.active { background: #d0ebff; border-left: 4px solid #3498db; font-weight: 600; }
+        .dark-mode .annotation-item.active { background: #1e5a7a; border-left: 4px solid #3498db; }
+        
+        .annotation-item .id { font-weight: bold; }
+        .annotation-item .label { font-size: 12px; padding: 3px 8px; border-radius: 4px; color: white; margin-left: 8px; }
+        .premise { background: #3498db; } .conclusion { background: #e67e22; } .none { background: #7f8c8d; } .partial { background: #9b59b6; }
+
+        .main-content { flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .dark-mode .main-content { background: #2d2d2d; border: 1px solid #444; }
+        
+        h1 { text-align: center; color: #2c3e50; margin-top: 0; }
+        .dark-mode h1 { color: #e0e0e0; }
+        
+        .file-inputs { text-align: center; margin: 20px 0; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        
+        #progress { text-align: center; font-weight: bold; color: #2c3e50; margin-bottom: 10px; }
+        .dark-mode #progress { color: #e0e0e0; }
+        
+        .progress-bar-container { width: 100%; height: 20px; background: #e0e0e0; border-radius: 6px; overflow: hidden; margin-bottom: 20px; }
+        .dark-mode .progress-bar-container { background: #444; }
+        
+        .progress-bar { height: 100%; width: 0%; background: #27ae60; transition: width 0.3s; }
+        
+        #tweetDisplay { background: #f9f9f9; padding: 25px; border: 1px solid #ddd; border-radius: 8px; font-size: 18px; line-height: 1.7; min-height: 120px; margin-bottom: 20px; word-wrap: break-word; }
+        .dark-mode #tweetDisplay { background: #3d3d3d; border-color: #555; color: #e0e0e0; }
+
+        .difficulty-section { text-align: center; margin-bottom: 20px; padding: 15px; background: #f0f0f0; border-radius: 8px; }
+        .dark-mode .difficulty-section { background: #3d3d3d; }
+        
+        .difficulty-section label { display: block; font-weight: bold; margin-bottom: 10px; color: #2c3e50; font-size: 16px; }
+        .dark-mode .difficulty-section label { color: #e0e0e0; }
+        
+        .difficulty-buttons { display: flex; justify-content: center; gap: 15px; }
+        
+        .difficulty-btn { padding: 12px 24px; font-size: 15px; font-weight: bold; border: 2px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+        .difficulty-btn.easy { background: #27ae60; color: white; }
+        .difficulty-btn.medium { background: #f39c12; color: white; }
+        .difficulty-btn.hard { background: #e74c3c; color: white; }
+        .difficulty-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+        .difficulty-btn.selected { border: 3px solid #2c3e50; transform: scale(1.08); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .dark-mode .difficulty-btn.selected { border: 3px solid #ffc107; }
+
+        .text-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .text-inputs label { display: block; font-weight: bold; margin-bottom: 6px; color: #2c3e50; }
+        .dark-mode .text-inputs label { color: #e0e0e0; }
+        
+        .text-inputs textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; height: 90px; resize: vertical; font-size: 15px; background: white; color: #333; }
+        .dark-mode .text-inputs textarea { background: #3d3d3d; border-color: #555; color: #e0e0e0; }
+
+        #options { display: flex; justify-content: center; gap: 20px; margin: 25px 0; }
+        .option-btn { padding: 14px 28px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; }
+        .option-btn.premise { background: #3498db; color: white; }
+        .option-btn.conclusion { background: #e67e22; color: white; }
+        .option-btn.none { background: #7f8c8d; color: white; }
+        .option-btn:hover { opacity: 0.9; }
+        .option-btn.selected { outline: 4px solid #2c3e50; transform: scale(1.05); }
+        .dark-mode .option-btn.selected { outline: 4px solid #ffc107; }
+
+        .action-buttons { text-align: center; margin: 20px 0; }
+        #submitBtn, #downloadBtn { padding: 14px 32px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin: 0 10px; }
+        #submitBtn { background: #27ae60; color: white; }
+        #submitBtn:hover:not(:disabled) { background: #219653; }
+        #submitBtn:disabled { background: #bdc3c7; cursor: not-allowed; }
+        #downloadBtn { background: #8e44ad; color: white; }
+        #downloadBtn:hover { background: #7d3c98; }
+        
+        input[type="file"] { padding: 8px; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; }
+        .dark-mode input[type="file"] { background: #3d3d3d; border-color: #555; color: #e0e0e0; }
+    </style>
+</head>
+<body>
+    <button class="dark-mode-toggle" id="darkModeBtn">
+        <span id="toggleIcon">🌙</span>
+        <span id="toggleText">Dark</span>
+    </button>
+    
+    <div class="container">
+        <div class="sidebar">
+            <h2>Tweets</h2>
+            <div id="annotationsList"></div>
+        </div>
+        <div class="main-content">
+            <h1>Tweet Annotation Tool</h1>
+            <div class="file-inputs">
+                <input type="file" id="csvFileInput" accept=".csv">
+                <input type="file" id="annotationsFileInput" accept=".csv">
+            </div>
+            <div id="progress">Load a CSV to begin</div>
+            <div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+            <div id="tweetDisplay">No tweet loaded.</div>
+
+            <div class="difficulty-section" style="display: none;" id="difficultySection">
+                <label>Difficulty Rating</label>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn easy" data-difficulty="easy">Easy</button>
+                    <button class="difficulty-btn medium" data-difficulty="medium">Medium</button>
+                    <button class="difficulty-btn hard" data-difficulty="hard">Hard</button>
+                </div>
+            </div>
+
+            <div class="text-inputs">
+                <div><label>Premise 1</label><textarea id="p1Input"></textarea></div>
+                <div><label>Premise 2</label><textarea id="p2Input"></textarea></div>
+                <div><label>Premise 3</label><textarea id="p3Input"></textarea></div>
+                <div><label>Conclusion</label><textarea id="conclusionInput"></textarea></div>
+                <div><label>Scheme</label><textarea id="schemeInput"></textarea></div>
+            </div>
+
+            <div id="options" style="display: none;">
+                <button class="option-btn premise" data-value="premise">Premise</button>
+                <button class="option-btn conclusion" data-value="conclusion">Conclusion</button>
+                <button class="option-btn none" data-value="none">None</button>
+            </div>
+
+            <div class="action-buttons">
+                <button id="submitBtn" style="display: none;">Submit & Next</button>
+                <button id="downloadBtn" style="display: none;">Download CSV</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script>
+        // Dark mode toggle
+        const darkModeBtn = document.getElementById('darkModeBtn');
+        const darkModeToggle = () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('toggleIcon').textContent = isDark ? '☀️' : '🌙';
+            document.getElementById('toggleText').textContent = isDark ? 'Light' : 'Dark';
+            localStorage.setItem('darkMode', isDark);
+        };
+        
+        darkModeBtn.addEventListener('click', darkModeToggle);
+        
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('toggleIcon').textContent = '☀️';
+            document.getElementById('toggleText').textContent = 'Light';
+        }
+
+        let parsedData = [];
+        let annotations = {};
+        let currentIndex = -1;
+        let selectedOption = null;
+        let selectedDifficulty = null;
+
+        document.getElementById('csvFileInput').addEventListener('change', e => loadCSV(e.target.files[0]));
+        document.getElementById('annotationsFileInput').addEventListener('change', e => loadPrevious(e.target.files[0]));
+        document.getElementById('downloadBtn').addEventListener('click', downloadCSV);
+
+        function normalizeId(id) {
+            return String(id).trim();
+        }
+
+        function loadCSV(file) {
+            if (!file) return;
+            Papa.parse(file, {
+                header: true, 
+                skipEmptyLines: true,
+                dynamicTyping: false,
+                complete: r => {
+                    parsedData = r.data.filter(row => row.id && row.tweet_text);
+                    if (!parsedData.length) return alert("No valid tweets.");
+                    annotations = {};
+                    currentIndex = -1;
+                    showTweet(0);
+                    updateSidebar();
+                    toggleUI(true);
+                }
+            });
+        }
+
+        function loadPrevious(file) {
+            if (!file || !parsedData.length) return alert("Load tweets first.");
+            Papa.parse(file, { 
+                header: true, 
+                skipEmptyLines: true, 
+                dynamicTyping: false,
+                transformHeader: header => header.trim(),
+                complete: r => {
+                    r.data.forEach((a, idx) => {
+                        if (!a.id) return;
+                        const normId = normalizeId(a.id);
+                        const matchingTweet = parsedData.find(t => normalizeId(t.id) === normId);
+                        if (matchingTweet) {
+                            annotations[normalizeId(matchingTweet.id)] = {
+                                annotation: a.annotation || null,
+                                p1: a.p1 || '', 
+                                p2: a.p2 || '', 
+                                p3: a.p3 || '',
+                                conclusion: a.conclusion || '', 
+                                scheme: a.scheme || '',
+                                difficulty: a.difficulty || null
+                            };
+                        }
+                    });
+                    
+                    // Force reload without saving current state
+                    const tempIndex = currentIndex;
+                    currentIndex = -1; // Reset so showTweet doesn't save
+                    showTweet(tempIndex >= 0 ? tempIndex : 0);
+                    document.getElementById('downloadBtn').disabled = false;
+                }
+            });
+        }
+
+        function saveCurrent() {
+            if (currentIndex < 0 || currentIndex >= parsedData.length) return;
+            const id = normalizeId(parsedData[currentIndex].id);
+            annotations[id] = {
+                annotation: selectedOption,
+                p1: document.getElementById('p1Input').value.trim(),
+                p2: document.getElementById('p2Input').value.trim(),
+                p3: document.getElementById('p3Input').value.trim(),
+                conclusion: document.getElementById('conclusionInput').value.trim(),
+                scheme: document.getElementById('schemeInput').value.trim(),
+                difficulty: selectedDifficulty
+            };
+            updateSidebar();
+        }
+
+        function showTweet(idx) {
+            if (idx < 0 || idx >= parsedData.length) return;
+
+            if (currentIndex >= 0 && currentIndex < parsedData.length) {
+                saveCurrent();
+            }
+
+            currentIndex = idx;
+            const t = parsedData[idx];
+            const id = normalizeId(t.id);
+            
+            document.getElementById('tweetDisplay').textContent = t.tweet_text;
+            document.getElementById('progress').textContent = `Tweet ${idx + 1}/${parsedData.length} — ID: ${t.id}`;
+
+            const ann = annotations[id] || {};
+            selectedOption = ann.annotation || null;
+            selectedDifficulty = ann.difficulty || null;
+
+            document.querySelectorAll('.option-btn').forEach(b => {
+                b.classList.toggle('selected', b.dataset.value === selectedOption);
+            });
+            
+            document.querySelectorAll('.difficulty-btn').forEach(b => {
+                b.classList.toggle('selected', b.dataset.difficulty === selectedDifficulty);
+            });
+            
+            document.getElementById('submitBtn').disabled = !selectedOption;
+
+            document.getElementById('p1Input').value = ann.p1 || '';
+            document.getElementById('p2Input').value = ann.p2 || '';
+            document.getElementById('p3Input').value = ann.p3 || '';
+            document.getElementById('conclusionInput').value = ann.conclusion || '';
+            document.getElementById('schemeInput').value = ann.scheme || '';
+
+            updateSidebar();
+        }
+
+        function updateSidebar() {
+            const list = document.getElementById('annotationsList');
+            list.innerHTML = '';
+            parsedData.forEach((row, i) => {
+                const id = normalizeId(row.id);
+                const ann = annotations[id];
+                const hasText = ann && (ann.p1 || ann.p2 || ann.p3 || ann.conclusion || ann.scheme);
+                const label = ann?.annotation || (hasText ? 'partial' : 'not started');
+                const cls = ann?.annotation || (hasText ? 'partial' : 'none');
+
+                const div = document.createElement('div');
+                div.className = `annotation-item ${i === currentIndex ? 'active' : ''}`;
+                div.innerHTML = `
+                    <div class="id">ID: ${row.id}</div>
+                    <div><span class="label ${cls}">${label}</span></div>
+                `;
+                div.onclick = () => showTweet(i);
+                list.appendChild(div);
+            });
+        }
+
+        function toggleUI(on) {
+            document.getElementById('options').style.display = on ? 'flex' : 'none';
+            document.getElementById('submitBtn').style.display = on ? 'inline-block' : 'none';
+            document.getElementById('downloadBtn').style.display = on ? 'inline-block' : 'none';
+            document.getElementById('difficultySection').style.display = on ? 'block' : 'none';
+        }
+
+        function downloadCSV() {
+            saveCurrent();
+            
+            const data = parsedData.map(t => {
+                const id = normalizeId(t.id);
+                const a = annotations[id] || {};
+                return {
+                    id: t.id,
+                    annotation: a.annotation || '',
+                    p1: a.p1 || '', 
+                    p2: a.p2 || '', 
+                    p3: a.p3 || '',
+                    conclusion: a.conclusion || '', 
+                    scheme: a.scheme || '',
+                    difficulty: a.difficulty || ''
+                };
+            });
+            
+            const csv = Papa.unparse(data);
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url; 
+            link.download = 'annotations.csv'; 
+            link.click();
+        }
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedOption = btn.dataset.value;
+                document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                document.getElementById('submitBtn').disabled = false;
+                saveCurrent();
+            });
+        });
+
+        document.querySelectorAll('.difficulty-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedDifficulty = btn.dataset.difficulty;
+                document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                saveCurrent();
+            });
+        });
+
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            saveCurrent();
+            if (currentIndex < parsedData.length - 1) {
+                showTweet(currentIndex + 1);
+            } else {
+                alert("All done! Download your annotations.");
+            }
+        });
+    </script>
+</body>
+</html>
