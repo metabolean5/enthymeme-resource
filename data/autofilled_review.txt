@@ -4,13 +4,13 @@ Only empty slots were filled, using tweet text or a slight reformulation of it. 
 
 ==========================================================================================
 #1  tweet id 1  |  ann1  |  label: premise  |  filled: p2;conclusion
-TWEET: Keith Muise, a 41-year-old man in Newfoundland, says it's absurd he can't access a fourth dose of a COVID-19 vaccine despite the emergence of new ...Calls mount in N.L. for access to 4th COVID-19 shots | CBC News
+TWEET: [PERSON], a 41-year-old man in Newfoundland, says it's absurd he can't access a fourth dose of a COVID-19 vaccine despite the emergence of new ...Calls mount in N.L. for access to 4th COVID-19 shots | CBC News
 IMPLICIT (annotator): new variants justify access to additional vaccine doses
 
   P1: new variants justify access to additional vaccine doses (implicit)
   P2: New COVID-19 variants are emerging.
   ------------------------------------------------------------
-  C : It is absurd that Keith Muise, a 41-year-old man in Newfoundland, cannot access a fourth dose of a COVID-19 vaccine.
+  C : It is absurd that [PERSON], a 41-year-old man in Newfoundland, cannot access a fourth dose of a COVID-19 vaccine.
 
 ==========================================================================================
 #2  tweet id 8  |  ann1  |  label: premise  |  filled: p2;conclusion
@@ -2241,7 +2241,7 @@ IMPLICIT (annotator): to help refugees find work and integrate into their commun
 
 ==========================================================================================
 #223  tweet id 2102  |  ann1  |  label: premise  |  filled: p2;conclusion
-TWEET: Productive discussions around tackling migrant crossings in the Channel with my French counterpart @CCastaner today. Vital we continue our united response
+TWEET: Productive discussions around tackling migrant crossings in the Channel with my French counterpart @USER today. Vital we continue our united response
 IMPLICIT (annotator): tackling immigrant crossings is desirable
 
   P1: tackling immigrant crossings is desirable (implicit)
@@ -2301,7 +2301,7 @@ IMPLICIT (annotator): Labour activists want Britain to become an open-border nat
 
 ==========================================================================================
 #229  tweet id 2121  |  ann1  |  label: premise  |  filled: p2;conclusion
-TWEET: Boris's 1st Queen's speech:ID checks during voting.Australian-style points system for immigration.Longer sentences for violent crime.End leniency for foreign criminals and migrant crime.Improve animal welfare.Someone has been reading the @UKIP manifesto..Good job Boris!
+TWEET: Boris's 1st Queen's speech:ID checks during voting.Australian-style points system for immigration.Longer sentences for violent crime.End leniency for foreign criminals and migrant crime.Improve animal welfare.Someone has been reading the @USER manifesto..Good job Boris!
 IMPLICIT (annotator): ID checks during voting.Australian-style points system for immigration.Longer sentences for violent crime.End leniency for foreign criminals and migrant crime.Improve animal welfare are all part of UKIP's policy
 
   P1: ID checks during voting.Australian-style points system for immigration.Longer sentences for violent crime.End leniency for foreign criminals and migrant crime.Improve animal welfare are all part of UKIP's policy  (implicit)
@@ -2311,7 +2311,7 @@ IMPLICIT (annotator): ID checks during voting.Australian-style points system for
 
 ==========================================================================================
 #230  tweet id 2125  |  ann3  |  label: premise  |  filled: p2;conclusion
-TWEET: WATCH my speech on Education at this year's @UKIP conference. The UK needs to end mass immigration and become self-sufficient in skills.
+TWEET: WATCH my speech on Education at this year's @USER conference. The UK needs to end mass immigration and become self-sufficient in skills.
 IMPLICIT (annotator): ending mass migration will help develop self sufficient skills
 
   P1: ending mass migration will help develop self sufficient skills (implicit)
@@ -2391,7 +2391,7 @@ IMPLICIT (annotator): A government that lies about immigration controls and remo
 
 ==========================================================================================
 #238  tweet id 2159  |  ann1  |  label: premise  |  filled: p2;conclusion
-TWEET: .@LordAshcroft says the most electorally popular party would be one which:...Reduces immigration...Tougher on law and order...Slashes the foreign aid budget...Delivers real Brexit...Believes threat of climate change is exaggeratedIt's called UKIP.
+TWEET: .@USER says the most electorally popular party would be one which:...Reduces immigration...Tougher on law and order...Slashes the foreign aid budget...Delivers real Brexit...Believes threat of climate change is exaggeratedIt's called UKIP.
 IMPLICIT (annotator): UKIP stands for the policies that make a party most popular with voters
 
   P1: UKIP stands for the policies that make a party most popular with voters (implicit)
@@ -2612,7 +2612,7 @@ IMPLICIT (annotator): Prioritizing concern for illegal migrants over homeless ci
 
 ==========================================================================================
 #260  tweet id 2543  |  ann1  |  label: premise  |  filled: p2;conclusion
-TWEET: Oh dear, @benandjerrysUK. Your company was recently caught exploiting migrant workers. Is this why you want more illegal migrants in the UK? To exploit them too?
+TWEET: Oh dear, @USER. Your company was recently caught exploiting migrant workers. Is this why you want more illegal migrants in the UK? To exploit them too?
 IMPLICIT (annotator): a company that has exploited workers and advocates for more of that worker population is likely motivated by a desire to exploit them further
 
   P1: a company that has exploited workers and advocates for more of that worker population is likely motivated by a desire to exploit them further (implicit)
@@ -2622,11 +2622,11 @@ IMPLICIT (annotator): a company that has exploited workers and advocates for mor
 
 ==========================================================================================
 #261  tweet id 2553  |  ann3  |  label: premise  |  filled: p2;conclusion
-TWEET: Innocent Seven-year-old Emily Jones was stabbed to death in a park in Bolton, and Albanian immigrant Eltiona Skana has been charged.Why isn't this story on the front page of every newspaper?
+TWEET: Innocent Seven-year-old [PERSON] was stabbed to death in a park in Bolton, and Albanian immigrant [PERSON] has been charged.Why isn't this story on the front page of every newspaper?
 IMPLICIT (annotator): Crimes committed by immigrants should be covered by all newspapers
 
   P1: Crimes committed by immigrants should be covered by all newspapers (implicit)
-  P2: Innocent seven-year-old Emily Jones was stabbed to death in a park in Bolton, and Albanian immigrant Eltiona Skana has been charged.
+  P2: Innocent seven-year-old [PERSON] was stabbed to death in a park in Bolton, and Albanian immigrant [PERSON] has been charged.
   ------------------------------------------------------------
   C : This story should be on the front page of every newspaper.
 
@@ -2652,7 +2652,7 @@ IMPLICIT (annotator): you must stop those who threaten national security in orde
 
 ==========================================================================================
 #264  tweet id 2754  |  ann3  |  label: premise  |  filled: p2;conclusion
-TWEET: Delighted to welcome Minister @HMcEntee to the @UKHomeOffice today.We spoke about the devastating cases of Ashling Murphy & Sarah Everard, and our shared determination to tackle #VAWG. As well as discussing action to prevent illegal migration & protect vulnerable people.' ''
+TWEET: Delighted to welcome Minister @USER to the @USER today.We spoke about the devastating cases of [PERSON] & [PERSON], and our shared determination to tackle #VAWG. As well as discussing action to prevent illegal migration & protect vulnerable people.' ''
 IMPLICIT (annotator): to discuss action to prevent illegal migration is desirable
 
   P1: to discuss action to prevent illegal migration is desirable (implicit)
@@ -2692,7 +2692,7 @@ IMPLICIT (annotator): Stopping illegal immigration is desirable .
 
 ==========================================================================================
 #268  tweet id 2923  |  ann1  |  label: premise  |  filled: p1;conclusion
-TWEET: As I suspected. Almost 4/10 illegally crossing the Channel are Albanian. Just 5.7% Syrian.We are being misled. The largest group is from a peaceful NATO member joining the EU.Shocking leaks revealed by @TiceRichard. Why isn't this data published?
+TWEET: As I suspected. Almost 4/10 illegally crossing the Channel are Albanian. Just 5.7% Syrian.We are being misled. The largest group is from a peaceful NATO member joining the EU.Shocking leaks revealed by @USER. Why isn't this data published?
 IMPLICIT (annotator): If most channel crossers are from peaceful countries not Syria then the public is being misled about the nature of the crisis
 
   P1: Almost 4 in 10 illegally crossing the Channel are Albanian, from a peaceful NATO member joining the EU, and just 5.7% are Syrian.
@@ -2722,7 +2722,7 @@ IMPLICIT (annotator): If migrants are mostly from peaceful countries rather than
 
 ==========================================================================================
 #271  tweet id 3003  |  ann2  |  label: premise  |  filled: p2;conclusion
-TWEET: "They would like open borders and the dilution of any meaningful concept of nationhood. British interests mean nothing to them as they cling to their globalist agenda."My latest @MailOnline on Britain's open-borders coalition and asylum system reform.
+TWEET: "They would like open borders and the dilution of any meaningful concept of nationhood. British interests mean nothing to them as they cling to their globalist agenda."My latest @USER on Britain's open-borders coalition and asylum system reform.
 IMPLICIT (annotator): British interests do not include open borders or the weakening of any meaningful concept of nationhood .
 
   P1: British interests do not include open borders or the weakening of any meaningful concept of nationhood (implicit).
@@ -2742,7 +2742,7 @@ IMPLICIT (annotator): A government that refuses asylum to a persecuted person du
 
 ==========================================================================================
 #273  tweet id 3079  |  ann1  |  label: conclusion  |  filled: p1;p3;conclusion
-TWEET: @GoodwinMJ confirms my prediction at the time of #Brexit - the people voted to stop #Immigration, but the Tories have simply replaced Poles with Pakistanis (as Nigel Farage always wanted). #neoconned
+TWEET: @USER confirms my prediction at the time of #Brexit - the people voted to stop #Immigration, but the Tories have simply replaced Poles with Pakistanis (as Nigel Farage always wanted). #neoconned
 IMPLICIT (annotator): The Tories have gone against the people's will on Brexit matters
 
   P1: At the time of Brexit, the people voted to stop immigration.
@@ -2753,7 +2753,7 @@ IMPLICIT (annotator): The Tories have gone against the people's will on Brexit m
 
 ==========================================================================================
 #274  tweet id 3083  |  ann1  |  label: premise  |  filled: p1;conclusion
-TWEET: @Anna_Soubry If you were upset by James Goddard, wait til you meet the refugees of the #AzovBatallion when they start destabilising your precious multicult.And, as Mr Lenin sort of predicted, "turn the war into civil war".#CarefulWhatYouWishFor
+TWEET: @USER If you were upset by James Goddard, wait til you meet the refugees of the #AzovBatallion when they start destabilising your precious multicult.And, as Mr Lenin sort of predicted, "turn the war into civil war".#CarefulWhatYouWishFor
 IMPLICIT (annotator): Refugees from militant groups will destabilize multicultural societies and cause civil conflict
 
   P1: The refugees of the Azov Battalion will start destabilising your precious multiculturalism and turn the war into civil war.
@@ -2803,7 +2803,7 @@ IMPLICIT (annotator): If you vote against the bill then you want uncontrolled im
 
 ==========================================================================================
 #279  tweet id 3150  |  ann3  |  label: premise  |  filled: p2;conclusion
-TWEET: .@hackneyabbott a few hours ago you said you wouldn't oppose our Bill to end free movement. Yet now you just did the exact opposite.Those who thought you couldn't trust Labour's promise to control immigration have been proven right.
+TWEET: .@USER a few hours ago you said you wouldn't oppose our Bill to end free movement. Yet now you just did the exact opposite.Those who thought you couldn't trust Labour's promise to control immigration have been proven right.
 IMPLICIT (annotator): Hackney Abbott opposing the Bill proves that Labour will not control immigration.
 
   P1: Hackney Abbott opposing the Bill proves that Labour will not control immigration. (implicit)
