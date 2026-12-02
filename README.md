@@ -229,21 +229,16 @@ If you use them, please cite the paper.
 ## Ethics and provenance
 
 The tweets come from the dataset of Flaccavento et al. (2025), released with links
-stripped and personally identifiable information removed. Because that release has no
-tweet or author IDs, the texts cannot be rehydrated from X, and the accounts cannot be
-looked up; the texts are therefore redistributed directly, following the precedent set
-by the source dataset.
+stripped and personally identifiable information removed, and publicly available under
+CC BY 4.0. The texts are redistributed here under the same licence, with attribution to
+the source dataset. That release has no tweet or author IDs, so the texts cannot be
+rehydrated and the accounts cannot be looked up.
 
 A further pseudonymisation pass was applied before release: every user mention
 (`@handle`) is replaced by `@USER`, in the tweets and in all annotation fields, and the
 names of seven private individuals named in tweets are replaced by `[PERSON]`. Names of
-public figures and institutions mentioned in their public role are retained. Some
-residual identifiers cannot be ruled out. If you find personal data of yours in this
+public figures and institutions mentioned in their public role are retained. If you find personal data of yours in this
 resource, please open an issue and it will be removed.
-
-The CC BY 4.0 licence below applies to the annotations, guidelines and tool. The tweet
-texts are the expression of their original authors, are included for research use, and
-remain subject to the terms of the original platform.
 
 The annotation campaign collected no personal data beyond the annotations themselves.
 All participants gave informed consent to take part and to be named in the
