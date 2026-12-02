@@ -245,6 +245,16 @@ The CC BY 4.0 licence below applies to the annotations, guidelines and tool. The
 texts are the expression of their original authors, are included for research use, and
 remain subject to the terms of the original platform.
 
+The annotation campaign collected no personal data beyond the annotations themselves.
+All participants gave informed consent to take part and to be named in the
+Acknowledgements of the paper.
+
+The data contains political speech on immigration and vaccination, including hostile
+generalisations about social groups. The reconstructed implicit components make such
+claims explicit by design — that is the point of the resource — and they represent the
+views of the tweet authors as read by the annotators, not those of the authors of this
+resource.
+
 ## Citation
 
 ```bibtex
